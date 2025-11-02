@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - StyleHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation (Same as index.html) -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-indigo-600">StyleHub</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-indigo-600">Home</a>
+                    <a href="shop.html" class="text-indigo-600 font-semibold">Shop</a>
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-indigo-600 flex items-center">
+                            Categories <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 py-2 w-48">
+                            <a href="shop.html?category=men" class="block px-4 py-2 hover:bg-gray-100">Men's Clothing</a>
+                            <a href="shop.html?category=women" class="block px-4 py-2 hover:bg-gray-100">Women's Clothing</a>
+                            <a href="shop.html?category=kids" class="block px-4 py-2 hover:bg-gray-100">Kids' Clothing</a>
+                            <a href="shop.html?category=accessories" class="block px-4 py-2 hover:bg-gray-100">Accessories</a>
+                        </div>
+                    </div>
+                    <a href="about.html" class="text-gray-700 hover:text-indigo-600">About</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-indigo-600">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" id="searchInput" placeholder="Search products..."
+                               class="pl-10 pr-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    <a href="account.html" class="text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-user text-xl"></i>
+                    </a>
+                    <button id="cartBtn" class="relative text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl font-bold mb-2">Shop All Products</h1>
+            <p class="text-lg">Discover our complete collection of premium clothing</p>
+        </div>
+    </section>
+
+    <!-- Shop Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filters Sidebar -->
+            <aside class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                    <h2 class="text-xl font-bold mb-6">Filters</h2>
+
+                    <!-- Category Filter -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Category</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter mr-2" value="all" checked>
+                                <span>All Products</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter mr-2" value="men">
+                                <span>Men's Clothing</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter mr-2" value="women">
+                                <span>Women's Clothing</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter mr-2" value="kids">
+                                <span>Kids' Clothing</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter mr-2" value="accessories">
+                                <span>Accessories</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Price Range</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="price-filter mr-2" value="0-25">
+                                <span>Under $25</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="price-filter mr-2" value="25-50">
+                                <span>$25 - $50</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="price-filter mr-2" value="50-100">
+                                <span>$50 - $100</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="price-filter mr-2" value="100-999">
+                                <span>$100+</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Size</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="XS">XS</button>
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="S">S</button>
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="M">M</button>
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="L">L</button>
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="XL">XL</button>
+                            <button class="size-filter px-3 py-1 border rounded hover:bg-indigo-600 hover:text-white" data-size="XXL">XXL</button>
+                        </div>
+                    </div>
+
+                    <button id="clearFilters" class="w-full bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition">
+                        Clear All Filters
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <main class="flex-1">
+                <!-- Sort and View Options -->
+                <div class="flex justify-between items-center mb-6">
+                    <p id="productCount" class="text-gray-600">Showing all products</p>
+                    <select id="sortSelect" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+
+                <!-- No Results Message -->
+                <div id="noResults" class="hidden text-center py-12">
+                    <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-gray-600 mb-2">No products found</h3>
+                    <p class="text-gray-500">Try adjusting your filters</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">StyleHub</h3>
+                    <p class="text-gray-400">Your one-stop shop for premium clothing and accessories.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="shop.html" class="text-gray-400 hover:text-white">Shop</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex flex-col h-full">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h2 class="text-2xl font-bold">Shopping Cart</h2>
+                <button id="closeCartBtn" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-6"></div>
+            <div class="border-t p-6">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <a href="checkout.html" class="block w-full bg-indigo-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>
